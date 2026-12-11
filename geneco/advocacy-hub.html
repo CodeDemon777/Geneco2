@@ -3,658 +3,206 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Advocacy Hub - GenEco</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <title>Advocacy Hub — GenEco</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
   <style>
-    :root {
-      --primary-color: #5e35b1;
-      --secondary-color: #4fc3f7;
-      --accent-color: #f06292;
-      --dark-color: #2c3e50;
-      --light-color: #ecf0f1;
-      --success-color: #66bb6a;
-      --warning-color: #ffb74d;
-      --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-    
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    
-    body {
-      font-family: var(--font-main);
-      line-height: 1.6;
-      color: var(--dark-color);
-      background-color: var(--light-color);
-    }
-    
-    /* Header & Navigation */
-    header {
-      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-      color: white;
-      padding: 0;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    }
-    
-    .header-container {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 5%;
-    }
-    
-    .logo-container {
-      display: flex;
-      align-items: center;
-    }
-    
-    .logo {
-      height: 50px;
-      margin-right: 15px;
-    }
-    
-    h1 {
-      font-size: 1.8rem;
-      font-weight: 600;
-    }
-    
-    nav {
-      background-color: rgba(255,255,255,0.1);
-      border-radius: 30px;
-      padding: 5px;
-    }
-    
-    nav ul {
-      display: flex;
-      list-style: none;
-    }
-    
-    nav a {
-      color: white;
-      text-decoration: none;
-      padding: 10px 20px;
-      display: block;
-      border-radius: 25px;
-      transition: all 0.3s ease;
-      font-weight: 500;
-    }
-    
-    nav a:hover {
-      background-color: rgba(255,255,255,0.2);
-    }
-    
-    nav a.active {
-      background-color: white;
-      color: var(--primary-color);
-    }
-    
-    .mobile-menu-btn {
-      display: none;
-      background: none;
-      border: none;
-      color: white;
-      font-size: 1.5rem;
-      cursor: pointer;
-    }
-    
-    .auth-buttons {
-      display: flex;
-      gap: 10px;
-    }
-    
-    .btn {
-      padding: 8px 16px;
-      border-radius: 20px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      border: none;
-    }
-    
-    .btn-login {
-      background-color: transparent;
-      color: white;
-      border: 2px solid white;
-    }
-    
-    .btn-signup {
-      background-color: white;
-      color: var(--primary-color);
-    }
-    
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    }
-    
-    /* Hero Section */
-    .hero {
-      background: linear-gradient(to right, rgba(94, 53, 177, 0.9), rgba(79, 195, 247, 0.7)), url('/api/placeholder/1200/600');
-      background-size: cover;
-      background-position: center;
-      color: white;
-      padding: 100px 5%;
-      text-align: center;
-    }
-    
-    .hero h2 {
-      font-size: 2.5rem;
-      margin-bottom: 20px;
-    }
-    
-    .hero p {
-      font-size: 1.2rem;
-      max-width: 800px;
-      margin: 0 auto 30px;
-    }
-    
-    /* Main Content */
-    main {
-      padding: 60px 5%;
-    }
-    
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    
-    .section-title {
-      text-align: center;
-      margin-bottom: 40px;
-    }
-    
-    .section-title h2 {
-      font-size: 2.2rem;
-      color: var(--primary-color);
-      margin-bottom: 15px;
-      position: relative;
-      display: inline-block;
-    }
-    
-    .section-title h2::after {
-      content: "";
-      position: absolute;
-      bottom: -10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 60px;
-      height: 3px;
-      background-color: var(--accent-color);
-    }
-    
-    .section-title p {
-      color: #666;
-      max-width: 700px;
-      margin: 0 auto;
-    }
-    
-    /* Advocacy Hub Content */
-    .advocacy-grid {
+    .hub-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
+      grid-template-columns: 0.9fr 1.35fr;
+      gap: 28px;
+      align-items: start;
     }
-    
-    @media (max-width: 768px) {
-      .advocacy-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-    
-    /* Story Form */
-    .story-form-container {
-      background-color: white;
-      border-radius: 10px;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-      padding: 30px;
-      transition: transform 0.3s ease;
-    }
-    
-    .story-form-container:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-    }
-    
-    .form-header {
-      margin-bottom: 25px;
-    }
-    
-    .form-header h3 {
-      font-size: 1.5rem;
-      color: var(--primary-color);
-      margin-bottom: 10px;
-    }
-    
-    .form-group {
-      margin-bottom: 20px;
-    }
-    
-    .form-group label {
-      display: block;
-      margin-bottom: 8px;
-      font-weight: 500;
-    }
-    
-    .form-control {
-      width: 100%;
-      padding: 12px 15px;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 1rem;
-      transition: all 0.3s ease;
-    }
-    
-    .form-control:focus {
-      border-color: var(--primary-color);
-      box-shadow: 0 0 0 2px rgba(94, 53, 177, 0.2);
-      outline: none;
-    }
-    
-    textarea.form-control {
-      min-height: 150px;
-      resize: vertical;
-    }
-    
-    .form-checkbox {
+
+    .stories-toolbar {
       display: flex;
+      justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 20px;
     }
-    
-    .form-checkbox input {
-      margin-right: 10px;
-    }
-    
-    .btn-submit {
-      background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
-      color: white;
-      padding: 12px 25px;
-      border: none;
-      border-radius: 25px;
-      font-size: 1rem;
+
+    .cat-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-canvas);
+      font-size: 0.82rem;
       font-weight: 600;
+      color: var(--ink-muted);
       cursor: pointer;
-      transition: all 0.3s ease;
     }
-    
-    .btn-submit:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+
+    .cat-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
     }
-    
-    /* Story List */
-    .stories-container {
-      background-color: white;
-      border-radius: 10px;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-      padding: 30px;
-    }
-    
-    .stories-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 25px;
-    }
-    
-    .stories-header h3 {
-      font-size: 1.5rem;
-      color: var(--primary-color);
-    }
-    
-    .sort-filter {
-      display: flex;
-      align-items: center;
-    }
-    
-    .sort-filter select {
-      padding: 8px 15px;
-      border: 1px solid #ddd;
-      border-radius: 20px;
-      background-color: white;
-      font-family: inherit;
-      margin-left: 10px;
-    }
-    
+
     .story-card {
-      background-color: var(--light-color);
-      border-radius: 8px;
-      padding: 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-      transition: all 0.3s ease;
-      opacity: 0;
-      transform: translateY(20px);
-      animation: fadeIn 0.5s forwards;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    
-    @keyframes fadeIn {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    
+
     .story-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
     }
-    
-    .story-meta {
+
+    .story-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 15px;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
     }
-    
-    .story-author {
+
+    .author-wrap {
       display: flex;
       align-items: center;
+      gap: 12px;
     }
-    
-    .author-avatar {
-      width: 40px;
-      height: 40px;
+
+    .author-circle {
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      background-color: var(--accent-color);
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: white;
-      font-weight: 600;
-      margin-right: 10px;
+      font-size: 0.9rem;
     }
-    
-    .author-info span {
-      display: block;
-    }
-    
-    .author-name {
-      font-weight: 600;
-    }
-    
-    .post-date {
-      font-size: 0.8rem;
-      color: #666;
-    }
-    
+
     .story-title {
-      font-size: 1.3rem;
-      margin-bottom: 10px;
-      color: var(--dark-color);
+      font-size: 1.24rem;
+      color: var(--ink);
+      margin-bottom: 8px;
     }
-    
-    .story-content {
-      color: #444;
-      margin-bottom: 15px;
+
+    .story-body {
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+      margin-bottom: 16px;
+      white-space: pre-line;
     }
-    
+
     .story-actions {
       display: flex;
-      gap: 15px;
-      font-size: 0.9rem;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
     }
-    
-    .story-action {
-      display: flex;
+
+    .action-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink-muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
-      color: #666;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      gap: 6px;
+      transition: all 0.18s ease;
     }
-    
-    .story-action:hover {
-      color: var(--primary-color);
+
+    .action-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
     }
-    
-    .story-action i {
-      margin-right: 5px;
+
+    .action-btn.supported {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-dark);
     }
-    
-    .load-more {
-      text-align: center;
-      margin-top: 30px;
-    }
-    
-    .btn-load-more {
-      background-color: transparent;
-      color: var(--primary-color);
-      border: 2px solid var(--primary-color);
-      padding: 10px 20px;
-      border-radius: 25px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-    
-    .btn-load-more:hover {
-      background-color: var(--primary-color);
-      color: white;
-    }
-    
-    /* Call to Action */
-    .cta-section {
-      background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
-      padding: 60px 5%;
-      margin: 60px 0;
-      color: white;
-      text-align: center;
-      border-radius: 10px;
-    }
-    
-    .cta-section h3 {
-      font-size: 2rem;
-      margin-bottom: 20px;
-    }
-    
-    .cta-section p {
-      max-width: 700px;
-      margin: 0 auto 30px;
-      font-size: 1.1rem;
-    }
-    
-    .cta-buttons {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-    }
-    
-    .btn-cta {
-      padding: 12px 25px;
-      border-radius: 25px;
-      font-weight: 600;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-    
-    .btn-cta-primary {
-      background-color: white;
-      color: var(--primary-color);
-    }
-    
-    .btn-cta-secondary {
-      background-color: transparent;
-      color: white;
-      border: 2px solid white;
-    }
-    
-    .btn-cta:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-    }
-    
-    /* Footer */
-    footer {
-      background-color: var(--dark-color);
-      color: white;
-      padding: 60px 5% 20px;
-    }
-    
-    .footer-container {
+
+    .campaigns-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 40px;
-      margin-bottom: 40px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+      margin-top: 24px;
     }
-    
-    .footer-col h3 {
-      font-size: 1.3rem;
-      margin-bottom: 20px;
-      position: relative;
-      padding-bottom: 10px;
+
+    .campaign-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
-    
-    .footer-col h3::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 40px;
-      height: 3px;
-      background-color: var(--accent-color);
+
+    .progress-track {
+      height: 9px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0 8px;
     }
-    
-    .footer-col ul {
-      list-style: none;
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
     }
-    
-    .footer-col ul li {
+
+    .comment-item {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
       margin-bottom: 10px;
     }
-    
-    .footer-col a {
-      color: #ccc;
-      text-decoration: none;
-      transition: all 0.3s ease;
-    }
-    
-    .footer-col a:hover {
-      color: white;
-      padding-left: 5px;
-    }
-    
-    .social-icons {
-      display: flex;
-      gap: 15px;
-      margin-top: 20px;
-    }
-    
-    .social-icons a {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background-color: rgba(255,255,255,0.1);
-      color: white;
-      transition: all 0.3s ease;
-    }
-    
-    .social-icons a:hover {
-      background-color: var(--accent-color);
-      transform: translateY(-3px);
-    }
-    
-    .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,0.1);
-      padding-top: 20px;
-      text-align: center;
-      font-size: 0.9rem;
-      color: #aaa;
-    }
-    
-    /* Animation Classes */
-    .fade-in {
-      animation: fadeIn 1s ease-in-out;
-    }
-    
-    .slide-up {
-      animation: slideUp 0.8s ease-in-out;
-    }
-    
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    
-    @keyframes slideUp {
-      from { 
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to { 
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    
-    /* Responsive Styles */
-    @media (max-width: 768px) {
-      .header-container {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      
-      .mobile-menu-btn {
-        display: block;
-        position: absolute;
-        top: 20px;
-        right: 20px;
-      }
-      
-      nav ul {
-        flex-direction: column;
-        width: 100%;
-        display: none;
-      }
-      
-      nav ul.show {
-        display: flex;
-      }
-      
-      .auth-buttons {
-        margin-top: 15px;
-        width: 100%;
-        justify-content: space-between;
-      }
-      
-      .cta-buttons {
-        flex-direction: column;
-        align-items: center;
-        gap: 15px;
-      }
-      
-      .btn-cta {
-        width: 100%;
-        max-width: 250px;
+
+    @media (max-width: 960px) {
+      .hub-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-  <header>
+  <div id="apiStatusBanner" class="api-status-banner"></div>
+
+  <header class="site-header">
     <div class="header-container">
-      <div class="logo-container">
-        <div class="logo">
-          <i class="fas fa-balance-scale" style="font-size: 2.2rem; color: white;"></i>
+      <a href="index.html" class="logo-link">
+        <div class="logo-badge"><i class="fas fa-balance-scale"></i></div>
+        <div>
+          <span class="logo-text">GenEco</span>
+          <span class="logo-tagline">Gender Economics Platform</span>
         </div>
-        <h1>GenEco</h1>
-      </div>
-      
-      <button class="mobile-menu-btn" id="mobileMenuBtn">
+      </a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">
         <i class="fas fa-bars"></i>
       </button>
-      
-      <nav>
-        <ul id="mainNav">
+
+      <nav class="main-nav" id="mainNavWrap">
+        <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="pay-equity-tracker.html">Pay Equity Tracker</a></li>
           <li><a href="economic-opportunity-marketplace.html">Opportunities</a></li>
@@ -662,229 +210,402 @@
           <li><a href="advocacy-hub.html" class="active">Advocacy Hub</a></li>
         </ul>
       </nav>
-      
-      <div class="auth-buttons">
-        <button class="btn btn-login" onclick="window.location.href='login.html'">Log In</button>
-        <button class="btn btn-signup" onclick="window.location.href='login.html' ">Sign Up</button>
-      </div>
+
+      <div class="header-actions" id="headerActions"></div>
     </div>
   </header>
 
-  <section class="hero">
-    <h2>Advocacy Hub</h2>
-    <p>Share your experiences, connect with advocates, and join the movement for gender economic equality. Your story matters and can inspire change.</p>
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <div class="eyebrow-pill"><i class="fas fa-heart"></i> Lived Experiences &amp; Collective Voice</div>
+      <h2>Advocacy Hub</h2>
+      <p>Share your workplace journey—openly or anonymously—support fellow advocates, and sign onto campaigns driving measurable policy change.</p>
+    </div>
   </section>
 
-  <main>
+  <main class="page-section">
     <div class="container">
-      <div class="section-title">
-        <h2>Community Stories</h2>
-        <p>Real experiences from real people making a difference in gender economics. Share your story and help build awareness about economic inequality.</p>
-      </div>
-      
-      <div class="advocacy-grid">
-        <div class="story-form-container slide-up">
-          <div class="form-header">
-            <h3><i class="fas fa-pen"></i> Share Your Story</h3>
-            <p>Help others understand the importance of gender economic equality by sharing your personal experiences.</p>
-          </div>
-          
+      <div class="hub-grid">
+        <section class="card">
+          <h3 style="color:var(--primary); margin-bottom:6px;"><i class="fas fa-pen-nib"></i> Share Your Story</h3>
+          <p style="color:var(--ink-muted); font-size:0.92rem; margin-bottom:18px;">Your real experience helps someone else recognize their worth or negotiate with confidence.</p>
+
           <form id="storyForm">
             <div class="form-group">
-              <label for="title">Story Title</label>
-              <input type="text" id="title" name="title" class="form-control" placeholder="Give your story a meaningful title" required>
+              <label for="storyTitle">Story Title</label>
+              <input type="text" id="storyTitle" class="form-control" placeholder="Give your story a clear headline" minlength="3" required>
             </div>
-            
+
             <div class="form-group">
-              <label for="category">Category</label>
-              <select id="category" name="category" class="form-control" required>
+              <label for="storyCategory">Category</label>
+              <select id="storyCategory" class="form-control" required>
                 <option value="">Select a category</option>
-                <option value="workplace">Workplace Experiences</option>
-                <option value="salary">Salary Negotiations</option>
-                <option value="leadership">Leadership Challenges</option>
-                <option value="education">Educational Opportunities</option>
-                <option value="mentorship">Mentorship & Support</option>
-                <option value="policy">Policy Impact</option>
-                <option value="other">Other</option>
+                <option value="Workplace Experiences">Workplace Experiences</option>
+                <option value="Salary Negotiations">Salary Negotiations</option>
+                <option value="Leadership Challenges">Leadership Challenges</option>
+                <option value="Educational Opportunities">Educational Opportunities</option>
+                <option value="Mentorship & Support">Mentorship &amp; Support</option>
+                <option value="Policy Impact">Policy Impact</option>
               </select>
             </div>
-            
+
             <div class="form-group">
-              <label for="story">Your Story</label>
-              <textarea id="story" name="story" class="form-control" placeholder="Share your experience..." rows="5" required></textarea>
+              <label for="storyAuthor">Your Display Name (optional if anonymous)</label>
+              <input type="text" id="storyAuthor" class="form-control" placeholder="e.g. Maya Lin">
             </div>
-            
-            <div class="form-checkbox">
-              <input type="checkbox" id="anonymous" name="anonymous">
-              <label for="anonymous">Share anonymously</label>
+
+            <div class="form-group">
+              <label for="storyContent">Your Experience</label>
+              <textarea id="storyContent" class="form-control" placeholder="What happened, what helped, or what advice would you pass along?" minlength="10" required></textarea>
             </div>
-            
-            <button type="submit" class="btn-submit">
-              <i class="fas fa-paper-plane"></i> Submit Your Story
+
+            <div class="form-group">
+              <label style="display:flex; align-items:center; gap:9px; font-weight:500; cursor:pointer;">
+                <input type="checkbox" id="storyAnonymous">
+                <span>Publish anonymously (hides your name from the community)</span>
+              </label>
+            </div>
+
+            <button type="submit" id="submitStoryBtn" class="btn btn-accent btn-lg" style="width:100%;">
+              <i class="fas fa-paper-plane"></i> Publish Story
             </button>
           </form>
-        </div>
-        
-        <div class="stories-container">
-          <div class="stories-header">
-            <h3><i class="fas fa-book-open"></i> Community Stories</h3>
-            <div class="sort-filter">
-              <label for="storiesSort">Sort by:</label>
-              <select id="storiesSort">
+        </section>
+
+        <section class="card">
+          <div class="stories-toolbar">
+            <h3 style="color:var(--primary);"><i class="fas fa-book-open"></i> Community Stories</h3>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <label for="storiesSort" style="font-size:0.88rem; font-weight:600; color:var(--ink-muted);">Sort:</label>
+              <select id="storiesSort" class="form-control" style="width:auto; padding:7px 14px;">
                 <option value="recent">Most Recent</option>
-                <option value="popular">Most Popular</option>
+                <option value="popular">Most Supported</option>
                 <option value="discussed">Most Discussed</option>
               </select>
             </div>
           </div>
-          
-          <div id="storyList">
-            <!-- Dynamically populated stories -->
-            <div class="story-card">
-              <div class="story-meta">
-                <div class="story-author">
-                  <div class="author-avatar">JD</div>
-                  <div class="author-info">
-                    <span class="author-name">Jane Doe</span>
-                    <span class="post-date">March 1, 2025</span>
-                  </div>
-                </div>
-                <div class="story-category">Workplace Experiences</div>
-              </div>
-              <h4 class="story-title">Breaking Through the Glass Ceiling</h4>
-              <p class="story-content">After 10 years in tech, I finally secured a leadership position. The journey wasn't easy - I had to overcome biases, prove myself repeatedly, and build a strong network of supporters. What finally made the difference was data - I documented my contributions meticulously and presented them during my promotion discussion...</p>
-              <div class="story-actions">
-                <div class="story-action">
-                  <i class="far fa-heart"></i> 24 Supports
-                </div>
-                <div class="story-action">
-                  <i class="far fa-comment"></i> 8 Comments
-                </div>
-                <div class="story-action">
-                  <i class="fas fa-share-alt"></i> Share
-                </div>
-              </div>
-            </div>
-            
-            <div class="story-card">
-              <div class="story-meta">
-                <div class="story-author">
-                  <div class="author-avatar">AN</div>
-                  <div class="author-info">
-                    <span class="author-name">Anonymous</span>
-                    <span class="post-date">February 28, 2025</span>
-                  </div>
-                </div>
-                <div class="story-category">Salary Negotiations</div>
-              </div>
-              <h4 class="story-title">The Unexpected Salary Gap Discovery</h4>
-              <p class="story-content">I accidentally discovered a 22% pay gap between me and my male colleague with the same responsibilities and experience. When I raised this with HR, they cited "negotiation skills" as the reason. I came prepared to my next review with market data from GenEco's Pay Equity Tracker and successfully negotiated a 15% increase...</p>
-              <div class="story-actions">
-                <div class="story-action">
-                  <i class="far fa-heart"></i> 42 Supports
-                </div>
-                <div class="story-action">
-                  <i class="far fa-comment"></i> 15 Comments
-                </div>
-                <div class="story-action">
-                  <i class="fas fa-share-alt"></i> Share
-                </div>
-              </div>
-            </div>
-            
-            <div class="story-card">
-              <div class="story-meta">
-                <div class="story-author">
-                  <div class="author-avatar">RM</div>
-                  <div class="author-info">
-                    <span class="author-name">Robert M.</span>
-                    <span class="post-date">February 25, 2025</span>
-                  </div>
-                </div>
-                <div class="story-category">Policy Impact</div>
-              </div>
-              <h4 class="story-title">How Our Company Changed Its Parental Leave Policy</h4>
-              <p class="story-content">As an HR director, I proposed equal parental leave for all employees regardless of gender. Using GenEco's Policy Simulator, I presented data showing the positive ROI from increased retention and employee satisfaction. Six months after implementation, we've seen a 15% reduction in turnover among parents and higher engagement scores...</p>
-              <div class="story-actions">
-                <div class="story-action">
-                  <i class="far fa-heart"></i> 37 Supports
-                </div>
-                <div class="story-action">
-                  <i class="far fa-comment"></i> 12 Comments
-                </div>
-                <div class="story-action">
-                  <i class="fas fa-share-alt"></i> Share
-                </div>
-              </div>
-            </div>
+
+          <div class="category-pills" id="categoryPills">
+            <button type="button" class="cat-pill active" data-cat="">All Topics</button>
+            <button type="button" class="cat-pill" data-cat="Workplace">Workplace</button>
+            <button type="button" class="cat-pill" data-cat="Salary">Salary Negotiations</button>
+            <button type="button" class="cat-pill" data-cat="Leadership">Leadership</button>
+            <button type="button" class="cat-pill" data-cat="Mentorship">Mentorship</button>
+            <button type="button" class="cat-pill" data-cat="Policy">Policy Impact</button>
           </div>
-          
-          <div class="load-more">
-            <button class="btn-load-more">Load More Stories</button>
-          </div>
-        </div>
+
+          <div id="storyList"></div>
+        </section>
       </div>
-      
-      <section class="cta-section">
-        <h3>Take Action Beyond Stories</h3>
-        <p>Join our advocacy initiatives to drive systematic change in economic gender equality. From corporate policy recommendations to legislative advocacy, there are many ways to get involved.</p>
-        <div class="cta-buttons">
-          <button class="btn-cta btn-cta-primary">Join Advocacy Network</button>
-          <button class="btn-cta btn-cta-secondary">View Current Campaigns</button>
+
+      <section id="campaigns" style="margin-top: 56px;">
+        <div style="text-align:center; max-width:680px; margin:0 auto;">
+          <h2 style="color:var(--primary); font-size:2rem; margin-bottom:10px;">Active Advocacy Campaigns</h2>
+          <p style="color:var(--ink-muted);">Add your signature to collective initiatives pushing for pay transparency, paid family leave, and equitable capital access.</p>
         </div>
+        <div class="campaigns-grid" id="campaignsGrid"></div>
       </section>
     </div>
   </main>
 
-  <footer>
-    <div class="footer-container">
+  <footer class="site-footer">
+    <div class="footer-grid">
       <div class="footer-col">
-        <h3>GenEco</h3>
-        <p>Promoting gender equality in economics through data-driven insights, community engagement, and corporate accountability.</p>
-        <div class="social-icons">
-          <a href="#"><i class="fab fa-twitter"></i></a>
-          <a href="#"><i class="fab fa-linkedin-in"></i></a>
-          <a href="#"><i class="fab fa-instagram"></i></a>
-          <a href="#"><i class="fab fa-facebook-f"></i></a>
-        </div>
+        <h4>GenEco</h4>
+        <p>Promoting gender equality in economics through transparent data, accessible opportunities, and community-led advocacy.</p>
       </div>
-      
       <div class="footer-col">
-        <h3>Quick Links</h3>
+        <h4>Platform</h4>
         <ul>
-          <li><a href="#">Home</a></li>
-          <li><a href="#">Pay Equity Tracker</a></li>
-          <li><a href="#">Opportunities</a></li>
-          <li><a href="#">Policy Simulator</a></li>
-          <li><a href="#">Advocacy Hub</a></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="pay-equity-tracker.html">Pay Equity Tracker</a></li>
+          <li><a href="economic-opportunity-marketplace.html">Opportunities</a></li>
+          <li><a href="policy-simulator.html">Policy Simulator</a></li>
+          <li><a href="advocacy-hub.html">Advocacy Hub</a></li>
         </ul>
       </div>
-      
       <div class="footer-col">
-        <h3>Resources</h3>
+        <h4>Account</h4>
         <ul>
-          <li><a href="#">Research Reports</a></li>
-          <li><a href="#">Case Studies</a></li>
-          <li><a href="#">Policy Templates</a></li>
-          <li><a href="#">Educational Materials</a></li>
-          <li><a href="#">Webinars & Events</a></li>
+          <li><a href="login.html">Log In</a></li>
+          <li><a href="login.html?tab=signup">Create Account</a></li>
         </ul>
       </div>
-      
       <div class="footer-col">
-        <h3>Contact Us</h3>
+        <h4>Contact</h4>
         <ul>
           <li><i class="fas fa-envelope"></i> info@geneco.org</li>
-          <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
-          <li><i class="fas fa-map-marker-alt"></i> 123 Equality Ave, Suite 200<br>San Francisco, CA 94105</li>
+          <li><i class="fas fa-map-marker-alt"></i> San Francisco, CA</li>
         </ul>
       </div>
     </div>
-    
     <div class="footer-bottom">
-      <p>&copy; 2025 GenEco. All rights reserved.</p>
+      <span>&copy; 2026 GenEco. All rights reserved.</span>
     </div>
   </footer>
 
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    let currentSort = 'recent';
+    let currentCategory = '';
+    let storiesCache = [];
+
+    function initialsFor(name) {
+      if (!name || name.toLowerCase() === 'anonymous') return 'AN';
+      return name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase() || 'CM';
+    }
+
+    async function loadStories() {
+      const listEl = document.getElementById('storyList');
+      listEl.innerHTML = '<div class="skeleton-card"></div><div class="skeleton-card" style="margin-top:16px;"></div>';
+
+      const params = new URLSearchParams({ sortBy: currentSort });
+      if (currentCategory) params.set('category', currentCategory);
+
+      try {
+        storiesCache = await window.GenEcoAPI.get(`/advocacy/stories?${params.toString()}`);
+        if (!storiesCache.length) {
+          listEl.innerHTML = '<div class="empty-state">No stories in this topic yet. Be the first to share yours!</div>';
+          return;
+        }
+        const esc = window.GenEcoUI.escapeHtml;
+        listEl.innerHTML = storiesCache.map((s) => {
+          const author = s.isAnonymous ? 'Anonymous' : (s.author || 'Community Member');
+          const commentCount = Array.isArray(s.comments) ? s.comments.length : 0;
+          return `
+            <article class="story-card">
+              <div class="story-top">
+                <div class="author-wrap">
+                  <div class="author-circle">${esc(initialsFor(author))}</div>
+                  <div>
+                    <strong style="display:block; font-size:0.96rem;">${esc(author)}</strong>
+                    <span style="font-size:0.8rem; color:var(--ink-muted);">${window.GenEcoUI.formatDate(s.createdAt)}</span>
+                  </div>
+                </div>
+                <span class="badge badge-primary">${esc(s.category)}</span>
+              </div>
+              <h4 class="story-title">${esc(s.title)}</h4>
+              <p class="story-body">${esc(s.content)}</p>
+              <div class="story-actions">
+                <button type="button" class="action-btn support-btn" data-id="${esc(s.id)}">
+                  <i class="fas fa-heart"></i> <span>${s.supports || 0}</span> Supports
+                </button>
+                <button type="button" class="action-btn comment-btn" data-id="${esc(s.id)}">
+                  <i class="far fa-comment"></i> <span>${commentCount}</span> Comments
+                </button>
+                <button type="button" class="action-btn share-btn" data-id="${esc(s.id)}">
+                  <i class="fas fa-share-alt"></i> Share
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('.support-btn').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const id = btn.getAttribute('data-id');
+            try {
+              const updated = await window.GenEcoAPI.put(`/advocacy/stories/${encodeURIComponent(id)}/support`);
+              btn.querySelector('span').textContent = updated.supports;
+              btn.classList.add('supported');
+              window.GenEcoUI.showToast('Support sent!');
+            } catch (err) {
+              window.GenEcoUI.showToast(err.message || 'Could not record support.', 'error');
+            }
+          });
+        });
+
+        listEl.querySelectorAll('.comment-btn').forEach((btn) => {
+          btn.addEventListener('click', () => openCommentsModal(btn.getAttribute('data-id')));
+        });
+
+        listEl.querySelectorAll('.share-btn').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const story = storiesCache.find((x) => x.id === btn.getAttribute('data-id'));
+            const shareText = story ? `"${story.title}" — GenEco Advocacy Hub` : 'GenEco Advocacy Hub';
+            try {
+              if (navigator.share) {
+                await navigator.share({ title: shareText, url: window.location.href });
+              } else if (navigator.clipboard) {
+                await navigator.clipboard.writeText(`${shareText} (${window.location.href})`);
+                window.GenEcoUI.showToast('Story link copied to clipboard!', 'info');
+              }
+            } catch {
+              window.GenEcoUI.showToast('Share cancelled.', 'info');
+            }
+          });
+        });
+      } catch (err) {
+        listEl.innerHTML = `<div class="empty-state">Unable to load stories: ${window.GenEcoUI.escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    function openCommentsModal(storyId) {
+      const story = storiesCache.find((s) => s.id === storyId);
+      if (!story) return;
+      const user = window.GenEcoAPI.getCurrentUser();
+      const esc = window.GenEcoUI.escapeHtml;
+
+      function renderCommentsList(comments) {
+        if (!comments || !comments.length) {
+          return '<p style="color:var(--ink-muted); margin-bottom:16px;">No comments yet. Offer the first encouraging note!</p>';
+        }
+        return comments.map((c) => `
+          <div class="comment-item">
+            <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-bottom:4px;">
+              <strong>${esc(c.userId || 'Community Ally')}</strong>
+              <span style="color:var(--ink-muted);">${window.GenEcoUI.formatDate(c.timestamp)}</span>
+            </div>
+            <p style="font-size:0.92rem;">${esc(c.text)}</p>
+          </div>
+        `).join('');
+      }
+
+      window.GenEcoUI.openModal({
+        title: story.title,
+        bodyHtml: `
+          <div id="modalCommentsList" style="max-height:260px; overflow-y:auto; margin-bottom:18px;">
+            ${renderCommentsList(story.comments)}
+          </div>
+          <form id="addCommentForm">
+            <div class="form-group">
+              <label for="commentAuthor">Your Name</label>
+              <input type="text" id="commentAuthor" class="form-control" value="${esc(user ? user.name : '')}" placeholder="Community Ally">
+            </div>
+            <div class="form-group">
+              <label for="commentText">Add a Supportive Comment</label>
+              <textarea id="commentText" class="form-control" style="min-height:85px;" placeholder="Share encouragement or perspective..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Post Comment</button>
+          </form>
+        `,
+        onMount: (dialog) => {
+          dialog.querySelector('#addCommentForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const userId = dialog.querySelector('#commentAuthor').value.trim() || 'Community Ally';
+            const text = dialog.querySelector('#commentText').value.trim();
+            try {
+              const updated = await window.GenEcoAPI.post(`/advocacy/stories/${encodeURIComponent(storyId)}/comments`, {
+                userId,
+                text
+              });
+              dialog.querySelector('#modalCommentsList').innerHTML = renderCommentsList(updated.comments);
+              dialog.querySelector('#commentText').value = '';
+              window.GenEcoUI.showToast('Comment posted!');
+              loadStories();
+            } catch (err) {
+              window.GenEcoUI.showToast(err.message || 'Could not post comment.', 'error');
+            }
+          });
+        }
+      });
+    }
+
+    async function loadCampaigns() {
+      const grid = document.getElementById('campaignsGrid');
+      try {
+        const campaigns = await window.GenEcoAPI.get('/advocacy/campaigns');
+        const esc = window.GenEcoUI.escapeHtml;
+        grid.innerHTML = campaigns.map((c) => {
+          const pct = Math.min(100, Math.round((c.currentSupporters / c.targetSupporters) * 100));
+          return `
+            <article class="campaign-card">
+              <div>
+                <span class="badge badge-secondary" style="margin-bottom:12px;">${esc(c.category)}</span>
+                <h3 style="font-size:1.25rem; margin-bottom:8px;">${esc(c.title)}</h3>
+                <p style="color:var(--ink-muted); font-size:0.92rem;">${esc(c.summary)}</p>
+              </div>
+              <div style="margin-top:16px;">
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:${pct}%;"></div>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:0.84rem; color:var(--ink-muted); margin-bottom:14px;">
+                  <span><strong>${Number(c.currentSupporters).toLocaleString()}</strong> supporters</span>
+                  <span>Goal: ${Number(c.targetSupporters).toLocaleString()}</span>
+                </div>
+                <button type="button" class="btn btn-primary join-campaign-btn" data-id="${esc(c.id)}" style="width:100%;">
+                  <i class="fas fa-signature"></i> Add Your Support
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.join-campaign-btn').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            btn.disabled = true;
+            try {
+              const updated = await window.GenEcoAPI.post(`/advocacy/campaigns/${encodeURIComponent(btn.getAttribute('data-id'))}/join`, {});
+              window.GenEcoUI.showToast(`Thank you for backing "${updated.title}"!`);
+              loadCampaigns();
+            } catch (err) {
+              window.GenEcoUI.showToast(err.message || 'Could not join campaign.', 'error');
+              btn.disabled = false;
+            }
+          });
+        });
+      } catch {
+        grid.innerHTML = '<div class="empty-state">Campaigns currently unavailable.</div>';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = window.GenEcoAPI.getCurrentUser();
+      if (user && user.name) {
+        document.getElementById('storyAuthor').value = user.name;
+      }
+
+      document.getElementById('storyForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('submitStoryBtn');
+        const orig = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Publishing...';
+
+        const isAnonymous = document.getElementById('storyAnonymous').checked;
+        const author = isAnonymous
+          ? 'Anonymous'
+          : (document.getElementById('storyAuthor').value.trim() || 'Community Member');
+
+        try {
+          await window.GenEcoAPI.post('/advocacy/stories', {
+            title: document.getElementById('storyTitle').value.trim(),
+            category: document.getElementById('storyCategory').value,
+            author,
+            content: document.getElementById('storyContent').value.trim(),
+            isAnonymous
+          });
+          document.getElementById('storyForm').reset();
+          if (user && user.name) document.getElementById('storyAuthor').value = user.name;
+          window.GenEcoUI.showToast('Your story is live! Thank you for inspiring the community.');
+          loadStories();
+        } catch (err) {
+          window.GenEcoUI.showToast(err.message || 'Could not publish story.', 'error');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = orig;
+        }
+      });
+
+      document.getElementById('storiesSort').addEventListener('change', (e) => {
+        currentSort = e.target.value;
+        loadStories();
+      });
+
+      document.querySelectorAll('.cat-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.cat-pill').forEach((p) => p.classList.remove('active'));
+          pill.classList.add('active');
+          currentCategory = pill.getAttribute('data-cat');
+          loadStories();
+        });
+      });
+
+      loadStories();
+      loadCampaigns();
+    });
+  </script>
 </body>
 </html>

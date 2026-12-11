@@ -1,0 +1,22 @@
+# Build stage
+FROM maven:3.9.9-eclipse-temurin-21 AS builder
+WORKDIR /app
+
+COPY pom.xml .
+RUN mvn dependency:go-offline -B
+
+COPY src ./src
+RUN mvn clean package -DskipTests -B
+
+# Runtime stage for Vercel Container Functions
+FROM eclipse-temurin:21-jre-alpine
+WORKDIR /app
+
+RUN addgroup -S geneco && adduser -S geneco -G geneco
+COPY --from=builder /app/target/*.jar app.jar
+RUN chown geneco:geneco app.jar
+
+USER geneco
+EXPOSE 80
+
+ENTRYPOINT ["sh", "-c", "exec java -XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0 -Djava.security.egd=file:/dev/./urandom -Dserver.port=${PORT:-80} -jar app.jar"]

@@ -1,0 +1,11 @@
+target/
+*.log
+.DS_Store
+.env
+.env*
+.idea/
+*.iml
+.vscode/
+.vercel/
+.m2_geneco/
+.tmp_geneco/

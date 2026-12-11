@@ -2,39 +2,41 @@ package com.geneco.controller;
 
 import com.geneco.model.PolicySimulation;
 import com.geneco.service.PolicySimulatorService;
-import org.springframework.beans.factory.annotation.Autowired;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/policy-simulator")
 public class PolicySimulatorController {
-  @Autowired
-  private PolicySimulatorService policySimulatorService;
 
-  // Run a new simulation
+  private final PolicySimulatorService policySimulatorService;
+
+  public PolicySimulatorController(PolicySimulatorService policySimulatorService) {
+    this.policySimulatorService = policySimulatorService;
+  }
+
+  @GetMapping
+  public List<PolicySimulation> getAllSimulations() {
+    return policySimulatorService.getAllSimulations();
+  }
+
   @PostMapping("/simulate")
-  public PolicySimulation runSimulation(@RequestBody PolicySimulation input) {
+  public PolicySimulation runSimulation(@Valid @RequestBody PolicySimulation input) {
     return policySimulatorService.runSimulation(input);
   }
 
-  // Get simulation results by ID
   @GetMapping("/{id}")
   public PolicySimulation getSimulation(@PathVariable String id) {
-    return policySimulatorService.findById(id)
-        .orElseThrow(() -> new RuntimeException("Simulation not found"));
+    return policySimulatorService.getByIdOrThrow(id);
   }
 
-  // Compare two simulations
   @PostMapping("/compare")
-  public PolicySimulationComparison compare(
+  public Map<String, Object> compare(
       @RequestParam String simulation1Id,
       @RequestParam String simulation2Id) {
-    // Implement comparison logic (e.g., return deltas between results)
-    return new PolicySimulationComparison();
+    return policySimulatorService.compareSimulations(simulation1Id, simulation2Id);
   }
-}
-
-// Helper class for comparison
-class PolicySimulationComparison {
-  // Define comparison fields (e.g., ROI difference, earnings difference, etc.)
 }

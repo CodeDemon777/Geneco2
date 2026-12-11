@@ -3,536 +3,153 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Economic Opportunity Marketplace - GenEco</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <title>Economic Opportunity Marketplace — GenEco</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
   <style>
-    :root {
-      --primary-color: #5e35b1;
-      --secondary-color: #4fc3f7;
-      --accent-color: #f06292;
-      --dark-color: #2c3e50;
-      --light-color: #ecf0f1;
-      --success-color: #66bb6a;
-      --warning-color: #ffb74d;
-      --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    .search-panel {
+      margin-bottom: 30px;
     }
-    
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+
+    .search-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 18px;
     }
-    
-    body {
-      font-family: var(--font-main);
-      line-height: 1.6;
-      color: var(--dark-color);
-      background-color: var(--light-color);
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
     }
-    
-    /* Header & Navigation */
-    header {
-      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-      color: white;
-      padding: 0;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    }
-    
-    .header-container {
+
+    .toolbar-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 5%;
-    }
-    
-    .logo-container {
-      display: flex;
-      align-items: center;
-    }
-    
-    .logo {
-      height: 50px;
-      margin-right: 15px;
-    }
-    
-    h1 {
-      font-size: 1.8rem;
-      font-weight: 600;
-    }
-    
-    nav {
-      background-color: rgba(255,255,255,0.1);
-      border-radius: 30px;
-      padding: 5px;
-    }
-    
-    nav ul {
-      display: flex;
-      list-style: none;
-    }
-    
-    nav a {
-      color: white;
-      text-decoration: none;
-      padding: 10px 20px;
-      display: block;
-      border-radius: 25px;
-      transition: all 0.3s ease;
-      font-weight: 500;
-    }
-    
-    nav a:hover {
-      background-color: rgba(255,255,255,0.2);
-    }
-    
-    nav a.active {
-      background-color: white;
-      color: var(--primary-color);
-    }
-    
-    .mobile-menu-btn {
-      display: none;
-      background: none;
-      border: none;
-      color: white;
-      font-size: 1.5rem;
-      cursor: pointer;
-    }
-    
-    .auth-buttons {
-      display: flex;
-      gap: 10px;
-    }
-    
-    .btn {
-      padding: 8px 16px;
-      border-radius: 20px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      border: none;
-    }
-    
-    .btn-login {
-      background-color: transparent;
-      color: white;
-      border: 2px solid white;
-    }
-    
-    .btn-signup {
-      background-color: white;
-      color: var(--primary-color);
-    }
-    
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    }
-    
-    /* Main Content */
-    main {
-      padding: 40px 5%;
-    }
-    
-    .page-title {
-      margin-bottom: 40px;
-      text-align: center;
-    }
-    
-    .page-title h2 {
-      font-size: 2.5rem;
-      color: var(--primary-color);
-      margin-bottom: 15px;
-    }
-    
-    .page-title p {
-      font-size: 1.2rem;
-      color: var(--dark-color);
-      max-width: 700px;
-      margin: 0 auto;
-    }
-    
-    /* Search and Filter Section */
-    .search-section {
-      background-color: white;
-      padding: 30px;
-      border-radius: 10px;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-      margin-bottom: 40px;
-    }
-    
-    .search-container {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-    
-    .search-input {
-      flex: 1;
-      padding: 12px 20px;
-      border-radius: 30px;
-      border: 1px solid #ddd;
-      font-size: 1rem;
-      transition: all 0.3s ease;
-    }
-    
-    .search-input:focus {
-      outline: none;
-      border-color: var(--primary-color);
-      box-shadow: 0 0 0 2px rgba(94, 53, 177, 0.2);
-    }
-    
-    .search-button {
-      background-color: var(--primary-color);
-      color: white;
-      border: none;
-      border-radius: 30px;
-      padding: 12px 25px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-    
-    .search-button:hover {
-      background-color: #4527a0;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-    }
-    
-    .filters-container {
-      display: flex;
       flex-wrap: wrap;
-      gap: 15px;
+      gap: 12px;
+      margin-bottom: 22px;
     }
-    
-    .filter-group {
-      flex: 1;
-      min-width: 200px;
-    }
-    
-    .filter-group label {
-      display: block;
-      margin-bottom: 8px;
-      font-weight: 500;
-    }
-    
-    .filter-group select {
-      width: 100%;
-      padding: 10px 15px;
-      border-radius: 5px;
-      border: 1px solid #ddd;
-      background-color: white;
-    }
-    
-    /* Opportunities List */
-    .opportunities-container {
+
+    .opp-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
     }
-    
-    .opportunity-card {
-      background-color: white;
-      border-radius: 10px;
+
+    .opp-card {
+      background: #fff;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
       overflow: hidden;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-      transition: all 0.3s ease;
-    }
-    
-    .opportunity-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-    }
-    
-    .opportunity-badge {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background-color: var(--accent-color);
-      color: white;
-      padding: 5px 10px;
-      border-radius: 15px;
-      font-size: 0.8rem;
-      font-weight: bold;
-    }
-    
-    .card-header {
-      position: relative;
-      height: 120px;
-      background-color: var(--secondary-color);
-      padding: 20px;
-      color: white;
-    }
-    
-    .opportunity-type {
-      position: absolute;
-      top: 15px;
-      right: 15px;
-      background-color: var(--accent-color);
-      color: white;
-      padding: 5px 10px;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-    
-    .company-logo {
-      width: 50px;
-      height: 50px;
-      background-color: white;
-      border-radius: 50%;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--primary-color);
-      font-size: 1.5rem;
-      margin-bottom: 10px;
+      flex-direction: column;
+      transition: transform 0.24s ease, box-shadow 0.24s ease;
     }
-    
-    .card-body {
-      padding: 20px;
+
+    .opp-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
     }
-    
-    .card-title {
-      font-size: 1.3rem;
-      margin-bottom: 5px;
-      color: var(--dark-color);
-    }
-    
-    .company-name {
-      color: #666;
-      margin-bottom: 15px;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-    
-    .card-details {
-      margin-bottom: 15px;
-    }
-    
-    .detail-item {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 8px;
-      color: #555;
-    }
-    
-    .detail-icon {
-      color: var(--primary-color);
-      width: 20px;
-    }
-    
-    .card-footer {
+
+    .opp-header {
+      padding: 20px 22px;
+      color: #fff;
       display: flex;
       justify-content: space-between;
-      padding: 15px 20px;
-      background-color: #f8f9fa;
-      border-top: 1px solid #eee;
+      align-items: flex-start;
+      gap: 12px;
     }
-    
-    .post-date {
-      color: #666;
-      font-size: 0.9rem;
-    }
-    
-    .apply-button {
-      background-color: var(--primary-color);
-      color: white;
-      border: none;
-      border-radius: 20px;
-      padding: 6px 15px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-    
-    .apply-button:hover {
-      background-color: #4527a0;
-      transform: translateY(-2px);
-      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    }
-    
-    .load-more {
-      display: block;
-      width: 200px;
-      margin: 40px auto 0;
-      padding: 12px 20px;
-      background-color: transparent;
-      color: var(--primary-color);
-      border: 2px solid var(--primary-color);
-      border-radius: 30px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      text-align: center;
-    }
-    
-    .load-more:hover {
-      background-color: var(--primary-color);
-      color: white;
-    }
-    
-    /* Footer */
-    footer {
-      background-color: var(--dark-color);
-      color: white;
-      padding: 60px 5% 20px;
-      margin-top: 80px;
-    }
-    
-    .footer-container {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 40px;
-      margin-bottom: 40px;
-    }
-    
-    .footer-col h3 {
-      font-size: 1.3rem;
-      margin-bottom: 20px;
-      position: relative;
-      padding-bottom: 10px;
-    }
-    
-    .footer-col h3::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 40px;
-      height: 3px;
-      background-color: var(--accent-color);
-    }
-    
-    .footer-col ul {
-      list-style: none;
-    }
-    
-    .footer-col ul li {
-      margin-bottom: 10px;
-    }
-    
-    .footer-col a {
-      color: #ccc;
-      text-decoration: none;
-      transition: all 0.3s ease;
-    }
-    
-    .footer-col a:hover {
-      color: white;
-      padding-left: 5px;
-    }
-    
-    .social-icons {
+
+    .opp-header.type-job { background: linear-gradient(135deg, #4A2C82, #6D46B8); }
+    .opp-header.type-grant { background: linear-gradient(135deg, #C73E59, #E85D75); }
+    .opp-header.type-mentorship { background: linear-gradient(135deg, #107880, #14919B); }
+    .opp-header.type-education { background: linear-gradient(135deg, #B86B1D, #D9822B); }
+
+    .opp-body {
+      padding: 22px;
+      flex: 1;
       display: flex;
-      gap: 15px;
-      margin-top: 20px;
+      flex-direction: column;
     }
-    
-    .social-icons a {
+
+    .opp-body h3 {
+      font-size: 1.24rem;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .opp-company {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .opp-details {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .opp-details span {
       display: flex;
       align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background-color: rgba(255,255,255,0.1);
-      color: white;
-      transition: all 0.3s ease;
+      gap: 8px;
     }
-    
-    .social-icons a:hover {
-      background-color: var(--accent-color);
-      transform: translateY(-3px);
+
+    .opp-details i {
+      color: var(--primary);
+      width: 16px;
     }
-    
-    .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,0.1);
-      padding-top: 20px;
-      text-align: center;
-      font-size: 0.9rem;
-      color: #aaa;
+
+    .opp-desc {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      flex: 1;
     }
-    
-    /* Animation Classes */
-    .fade-in {
-      animation: fadeIn 1s ease-in-out;
+
+    .opp-footer {
+      padding: 14px 22px;
+      background: var(--bg-canvas);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
-    
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    
-    .slide-up {
-      animation: slideUp 0.8s ease-in-out;
-    }
-    
-    @keyframes slideUp {
-      from { 
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to { 
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    
-    /* Responsive Styles */
-    @media (max-width: 768px) {
-      .search-container {
+
+    @media (max-width: 640px) {
+      .search-row {
         flex-direction: column;
-      }
-      
-      .filters-container {
-        flex-direction: column;
-      }
-      
-      .filter-group {
-        width: 100%;
-      }
-      
-      .card-footer {
-        flex-direction: column;
-        gap: 10px;
-        align-items: flex-start;
-      }
-      
-      .apply-button {
-        width: 100%;
-        text-align: center;
-      }
-      
-      .opportunity-type {
-        top: 10px;
-        right: 10px;
-        padding: 3px 8px;
-        font-size: 0.7rem;
       }
     }
   </style>
 </head>
 <body>
-  <header>
+  <div id="apiStatusBanner" class="api-status-banner"></div>
+
+  <header class="site-header">
     <div class="header-container">
-      <div class="logo-container">
-        <div class="logo">
-          <i class="fas fa-balance-scale" style="font-size: 2.2rem; color: white;"></i>
+      <a href="index.html" class="logo-link">
+        <div class="logo-badge"><i class="fas fa-balance-scale"></i></div>
+        <div>
+          <span class="logo-text">GenEco</span>
+          <span class="logo-tagline">Gender Economics Platform</span>
         </div>
-        <h1>GenEco</h1>
-      </div>
-      
-      <button class="mobile-menu-btn" id="mobileMenuBtn">
+      </a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">
         <i class="fas fa-bars"></i>
       </button>
-      
-      <nav>
-        <ul id="mainNav">
+
+      <nav class="main-nav" id="mainNavWrap">
+        <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="pay-equity-tracker.html">Pay Equity Tracker</a></li>
           <li><a href="economic-opportunity-marketplace.html" class="active">Opportunities</a></li>
@@ -540,313 +157,102 @@
           <li><a href="advocacy-hub.html">Advocacy Hub</a></li>
         </ul>
       </nav>
-      
-      <div class="auth-buttons">
-        <button class="btn btn-login" onclick="window.location.href='login.html'">Log In</button>
-        <button class="btn btn-signup" onclick="window.location.href='login.html' ">Sign Up</button>
-      </div>
+
+      <div class="header-actions" id="headerActions"></div>
     </div>
   </header>
 
-  <main>
-    <div class="page-title fade-in">
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <div class="eyebrow-pill"><i class="fas fa-briefcase"></i> Vetted Roles, Funding &amp; Mentors</div>
       <h2>Economic Opportunity Marketplace</h2>
-      <p>Discover jobs, grants, mentorships, and educational resources designed to promote gender equality in economics.</p>
+      <p>Explore transparent roles, non-dilutive startup grants, sponsorship cohorts, and leadership scholarships built to widen economic access.</p>
     </div>
-    
-    <section class="search-section slide-up">
-      <div class="search-container">
-        <input type="text" class="search-input" id="searchInput" placeholder="Search by keyword, company, or location...">
-        <button class="search-button" id="searchButton">
-          <i class="fas fa-search"></i> Search
+  </section>
+
+  <main class="page-section">
+    <div class="container">
+      <section class="card search-panel">
+        <form id="filterForm">
+          <div class="search-row">
+            <input type="text" id="searchInput" class="form-control" placeholder="Search by role, organization, keyword, or city...">
+            <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i> Search</button>
+            <button type="button" id="postOppBtn" class="btn btn-outline"><i class="fas fa-plus"></i> Post Opportunity</button>
+          </div>
+
+          <div class="filter-grid">
+            <div class="form-group" style="margin:0;">
+              <label for="opportunityType">Opportunity Type</label>
+              <select id="opportunityType" class="form-control">
+                <option value="">All Types</option>
+                <option value="job">Jobs</option>
+                <option value="grant">Grants</option>
+                <option value="mentorship">Mentorships</option>
+                <option value="education">Educational Resources</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin:0;">
+              <label for="industry">Industry</label>
+              <select id="industry" class="form-control">
+                <option value="">All Industries</option>
+                <option value="technology">Technology</option>
+                <option value="finance">Finance</option>
+                <option value="healthcare">Healthcare</option>
+                <option value="education">Education</option>
+                <option value="government">Government</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin:0;">
+              <label for="location">Location</label>
+              <select id="location" class="form-control">
+                <option value="">All Locations</option>
+                <option value="remote">Remote</option>
+                <option value="us">United States</option>
+                <option value="europe">Europe</option>
+                <option value="asia">Asia</option>
+                <option value="africa">Africa</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin:0;">
+              <label for="sortBy">Sort By</label>
+              <select id="sortBy" class="form-control">
+                <option value="newest">Newest First</option>
+                <option value="relevant">Most Popular</option>
+                <option value="deadline">Upcoming Deadline</option>
+              </select>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <div class="toolbar-meta">
+        <span id="resultsCount" style="font-weight: 600; color: var(--ink-muted);">Loading opportunities...</span>
+        <button type="button" id="resetFiltersBtn" class="btn btn-ghost btn-sm" style="display:none;">
+          <i class="fas fa-rotate-left"></i> Reset Filters
         </button>
       </div>
-      
-      <div class="filters-container">
-        <div class="filter-group">
-          <label for="opportunityType">Opportunity Type</label>
-          <select id="opportunityType">
-            <option value="">All Types</option>
-            <option value="job">Jobs</option>
-            <option value="grant">Grants</option>
-            <option value="mentorship">Mentorships</option>
-            <option value="education">Educational Resources</option>
-          </select>
-        </div>
-        
-        <div class="filter-group">
-          <label for="industry">Industry</label>
-          <select id="industry">
-            <option value="">All Industries</option>
-            <option value="tech">Technology</option>
-            <option value="finance">Finance</option>
-            <option value="healthcare">Healthcare</option>
-            <option value="education">Education</option>
-            <option value="government">Government</option>
-          </select>
-        </div>
-        
-        <div class="filter-group">
-          <label for="location">Location</label>
-          <select id="location">
-            <option value="">All Locations</option>
-            <option value="remote">Remote</option>
-            <option value="us">United States</option>
-            <option value="europe">Europe</option>
-            <option value="asia">Asia</option>
-            <option value="africa">Africa</option>
-          </select>
-        </div>
-        
-        <div class="filter-group">
-          <label for="sortBy">Sort By</label>
-          <select id="sortBy">
-            <option value="newest">Newest First</option>
-            <option value="relevant">Most Relevant</option>
-            <option value="deadline">Application Deadline</option>
-          </select>
-        </div>
+
+      <section class="opp-grid" id="opportunityList"></section>
+
+      <div style="text-align:center; margin-top:36px;">
+        <button type="button" id="loadMoreBtn" class="btn btn-outline btn-lg" style="display:none;">
+          Load More Opportunities
+        </button>
       </div>
-    </section>
-    
-    <section class="opportunities-section">
-      <div class="opportunities-container fade-in" id="opportunityList">
-        <!-- Sample Opportunity Card 1 -->
-        <div class="opportunity-card slide-up" style="animation-delay: 0.1s;">
-          <div class="card-header">
-            <span class="opportunity-type">Job</span>
-            <div class="company-logo">
-              <i class="fas fa-laptop-code"></i>
-            </div>
-            <h3>TechForward Inc.</h3>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">Senior Data Scientist</h3>
-            <p class="company-name">
-              <i class="fas fa-building"></i> TechForward Inc.
-            </p>
-            <div class="card-details">
-              <div class="detail-item">
-                <i class="fas fa-map-marker-alt detail-icon"></i>
-                <span>San Francisco, CA (Hybrid)</span>
-              </div>
-              <div class="detail-item">
-                <i class="fas fa-dollar-sign detail-icon"></i>
-                <span>$120,000 - $150,000</span>
-              </div>
-              <div class="detail-item">
-                <i class="fas fa-clock detail-icon"></i>
-                <span>Full-time</span>
-              </div>
-            </div>
-            <p>Lead data science initiatives focused on addressing gender disparities in tech hiring and promotion. 5+ years experience required.</p>
-          </div>
-          <div class="card-footer">
-            <span class="post-date"><i class="far fa-calendar-alt"></i> Posted 2 days ago</span>
-            <button class="apply-button">Apply Now</button>
-          </div>
-        </div>
-        
-        <!-- Sample Opportunity Card 2 -->
-        <div class="opportunity-card slide-up" style="animation-delay: 0.2s;">
-          <div class="card-header" style="background-color: #9c27b0;">
-            <span class="opportunity-type">Grant</span>
-            <div class="company-logo">
-              <i class="fas fa-hand-holding-usd"></i>
-            </div>
-            <h3>Women's Economic Fund</h3>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">Women Entrepreneurs Grant</h3>
-            <p class="company-name">
-              <i class="fas fa-landmark"></i> Women's Economic Fund
-            </p>
-            <div class="card-details">
-              <div class="detail-item">
-                <i class="fas fa-globe-americas detail-icon"></i>
-                <span>Nationwide</span>
-              </div>
-              <div class="detail-item">
-                <i class="fas fa-dollar-sign detail-icon"></i>
-                <span>Up to $50,000</span>
-              </div>
-              <div class="detail-item">
-                <i class="fas fa-hourglass-end detail-icon"></i>
-                <span>Deadline: April 15, 2025</span>
-              </div>
-            </div>
-            <p>Funding for women-led startups addressing economic inequality. Priority given to underrepresented founders.</p>
-          </div>
-          <div class="card-footer">
-            <span class="post-date"><i class="far fa-calendar-alt"></i> Posted 1 week ago</span>
-            <button class="apply-button">Apply Now</button>
-          </div>
-        </div>
-        
-        <!-- Sample Opportunity Card 3 -->
-        <div class="opportunity-card slide-up" style="animation-delay: 0.3s;">
-          <div class="card-header" style="background-color: #00bcd4;">
-            <span class="opportunity-type">Mentorship</span>
-            <div class="company-logo">
-              <i class="fas fa-users"></i>
-            </div>
-            <h3>Equity Champions Network</h3>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">Executive Leadership Mentorship</h3>
-            <p class="company-name">
-              <i class="fas fa-network-wired"></i> Equity Champions Network
-            </p>
-            <div class="card-details">
-              <div class="detail-item">
-                <i class="fas fa-map-marker-alt detail-icon"></i>
-                <span>Virtual</span>
-              </div>
-              <div class="detail-item">
-                <i class="fas fa-calendar-week detail-icon"></i>
-                <span>6-month program</span>
-              </div>
-              <div class="detail-item">
-                <i class="fas fa-hourglass-end detail-icon"></i>
-                <span>Deadline: March 30, 2025</span>
-              </div>
-            </div>
-            <p>Connect with C-Suite executives from Fortune 500 companies for personalized guidance on breaking glass ceilings.</p>
-          </div>
-          <div class="card-footer">
-            <span class="post-date"><i class="far fa-calendar-alt"></i> Posted 3 days ago</span>
-            <button class="apply-button">Apply Now</button>
-          </div>
-        </div>
-        
-        <!-- Sample Opportunity Card 4 -->
-        <div class="opportunity-card slide-up" style="animation-delay: 0.4s;">
-          <div class="card-header" style="background-color: #ff9800;">
-            <span class="opportunity-type">Education</span>
-            <div class="company-logo">
-              <i class="fas fa-graduation-cap"></i>
-            </div>
-            <h3>Future Finance Academy</h3>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">Financial Leadership Certificate</h3>
-            <p class="company-name">
-              <i class="fas fa-university"></i> Future Finance Academy
-            </p>
-            <div class="card-details">
-              <div class="detail-item">
-                <i class="fas fa-laptop detail-icon"></i>
-                <span>Online (Self-paced)</span>
-              </div>
-              <div class="detail-item">
-                <i class="fas fa-calendar-week detail-icon"></i>
-                <span>12-week program</span>
-              </div>
-              <div class="detail-item">
-                <i class="fas fa-tag detail-icon"></i>
-                <span>100% Scholarship Available</span>
-              </div>
-            </div>
-            <p>Comprehensive training in financial leadership, investment strategy, and negotiation skills tailored for women in finance.</p>
-          </div>
-          <div class="card-footer">
-            <span class="post-date"><i class="far fa-calendar-alt"></i> Posted 5 days ago</span>
-            <button class="apply-button">Apply Now</button>
-          </div>
-        </div>
-        
-        <!-- Sample Opportunity Card 5 -->
-        <div class="opportunity-card slide-up" style="animation-delay: 0.5s;">
-          <div class="card-header" style="background-color: #4caf50;">
-            <span class="opportunity-type">Job</span>
-            <div class="company-logo">
-              <i class="fas fa-heartbeat"></i>
-            </div>
-            <h3>HealthEquity Solutions</h3>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">Director of Compensation Strategy</h3>
-            <p class="company-name">
-              <i class="fas fa-building"></i> HealthEquity Solutions
-            </p>
-            <div class="card-details">
-              <div class="detail-item">
-                <i class="fas fa-map-marker-alt detail-icon"></i>
-                <span>Boston, MA</span>
-              </div>
-              <div class="detail-item">
-                <i class="fas fa-dollar-sign detail-icon"></i>
-                <span>$140,000 - $170,000</span>
-              </div>
-              <div class="detail-item">
-                <i class="fas fa-clock detail-icon"></i>
-                <span>Full-time</span>
-              </div>
-            </div>
-            <p>Lead the development of equitable compensation strategies across one of the largest healthcare networks in the country.</p>
-          </div>
-          <div class="card-footer">
-            <span class="post-date"><i class="far fa-calendar-alt"></i> Posted 1 day ago</span>
-            <button class="apply-button">Apply Now</button>
-          </div>
-        </div>
-        
-        <!-- Sample Opportunity Card 6 -->
-        <div class="opportunity-card slide-up" style="animation-delay: 0.6s;">
-          <div class="card-header" style="background-color: #673ab7;">
-            <span class="opportunity-type">Grant</span>
-            <div class="company-logo">
-              <i class="fas fa-seedling"></i>
-            </div>
-            <h3>Economic Growth Initiative</h3>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">Women in Rural Economics Grant</h3>
-            <p class="company-name">
-              <i class="fas fa-landmark"></i> Economic Growth Initiative
-            </p>
-            <div class="card-details">
-              <div class="detail-item">
-                <i class="fas fa-globe-americas detail-icon"></i>
-                <span>Rural Communities</span>
-              </div>
-              <div class="detail-item">
-                <i class="fas fa-dollar-sign detail-icon"></i>
-                <span>$5,000 - $25,000</span>
-              </div>
-              <div class="detail-item">
-                <i class="fas fa-hourglass-end detail-icon"></i>
-                <span>Deadline: May 1, 2025</span>
-              </div>
-            </div>
-            <p>Supporting women-led initiatives that strengthen economic opportunities in rural and agricultural communities.</p>
-          </div>
-          <div class="card-footer">
-            <span class="post-date"><i class="far fa-calendar-alt"></i> Posted 6 days ago</span>
-            <button class="apply-button">Apply Now</button>
-          </div>
-        </div>
-      </div>
-      
-      <button class="load-more" id="loadMoreBtn">Load More</button>
-    </section>
+    </div>
   </main>
 
-  <footer>
-    <div class="footer-container">
+  <footer class="site-footer">
+    <div class="footer-grid">
       <div class="footer-col">
-        <h3>GenEco</h3>
-        <p>Promoting gender equality in economics through data-driven insights, community engagement, and corporate accountability.</p>
-        <div class="social-icons">
-          <a href="#"><i class="fab fa-twitter"></i></a>
-          <a href="#"><i class="fab fa-linkedin-in"></i></a>
-          <a href="#"><i class="fab fa-instagram"></i></a>
-          <a href="#"><i class="fab fa-facebook-f"></i></a>
-        </div>
+        <h4>GenEco</h4>
+        <p>Promoting gender equality in economics through transparent data, accessible opportunities, and community-led advocacy.</p>
       </div>
-      
       <div class="footer-col">
-        <h3>Quick Links</h3>
+        <h4>Platform</h4>
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="pay-equity-tracker.html">Pay Equity Tracker</a></li>
@@ -855,32 +261,322 @@
           <li><a href="advocacy-hub.html">Advocacy Hub</a></li>
         </ul>
       </div>
-      
       <div class="footer-col">
-        <h3>Resources</h3>
+        <h4>Account</h4>
         <ul>
-          <li><a href="#">Research Reports</a></li>
-          <li><a href="#">Case Studies</a></li>
-          <li><a href="#">Policy Templates</a></li>
-          <li><a href="#">Educational Materials</a></li>
-          <li><a href="#">Webinars & Events</a></li>
+          <li><a href="login.html">Log In</a></li>
+          <li><a href="login.html?tab=signup">Create Account</a></li>
         </ul>
       </div>
-      
       <div class="footer-col">
-        <h3>Contact Us</h3>
+        <h4>Contact</h4>
         <ul>
           <li><i class="fas fa-envelope"></i> info@geneco.org</li>
-          <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
-          <li><i class="fas fa-map-marker-alt"></i> 123 Equality Ave, Suite 200<br>San Francisco, CA 94105</li>
+          <li><i class="fas fa-map-marker-alt"></i> San Francisco, CA</li>
         </ul>
       </div>
     </div>
-    
     <div class="footer-bottom">
-      <p>&copy; 2025 GenEco. All rights reserved.</p>
+      <span>&copy; 2026 GenEco. All rights reserved.</span>
     </div>
   </footer>
 
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    let currentPage = 0;
+    const pageSize = 6;
+    let loadedItems = [];
+
+    function getHeaderClass(type) {
+      const t = (type || '').toLowerCase();
+      if (t.includes('grant')) return 'type-grant';
+      if (t.includes('mentor')) return 'type-mentorship';
+      if (t.includes('edu')) return 'type-education';
+      return 'type-job';
+    }
+
+    function getIconClass(type) {
+      const t = (type || '').toLowerCase();
+      if (t.includes('grant')) return 'fa-hand-holding-usd';
+      if (t.includes('mentor')) return 'fa-users';
+      if (t.includes('edu')) return 'fa-graduation-cap';
+      return 'fa-laptop-code';
+    }
+
+    function buildQuery(page) {
+      const params = new URLSearchParams();
+      const q = document.getElementById('searchInput').value.trim();
+      const type = document.getElementById('opportunityType').value;
+      const industry = document.getElementById('industry').value;
+      const location = document.getElementById('location').value;
+      const sortBy = document.getElementById('sortBy').value;
+
+      if (q) params.set('q', q);
+      if (type) params.set('type', type);
+      if (industry) params.set('industry', industry);
+      if (location) params.set('location', location);
+      params.set('sortBy', sortBy);
+      params.set('page', String(page));
+      params.set('size', String(pageSize));
+      return params.toString();
+    }
+
+    function renderCards(items, append = false) {
+      const container = document.getElementById('opportunityList');
+      if (!append) container.innerHTML = '';
+
+      if (!items.length && !append) {
+        container.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <i class="fas fa-search"></i>
+            <h3>No matching opportunities found</h3>
+            <p style="margin: 8px 0 18px;">Try broadening your search keywords or clearing a filter.</p>
+            <button type="button" class="btn btn-primary" onclick="resetAllFilters()">Clear All Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      const esc = window.GenEcoUI.escapeHtml;
+      const html = items.map((opp) => `
+        <article class="opp-card">
+          <div class="opp-header ${getHeaderClass(opp.type)}">
+            <div>
+              <div style="font-size:0.78rem; opacity:0.85; font-weight:600;">${esc(opp.industry)}</div>
+              <strong style="font-size:1.05rem;">${esc(opp.company)}</strong>
+            </div>
+            <span class="badge" style="background:rgba(255,255,255,0.2); color:#fff;">
+              <i class="fas ${getIconClass(opp.type)}"></i> ${esc(opp.type)}
+            </span>
+          </div>
+          <div class="opp-body">
+            <h3>${esc(opp.title)}</h3>
+            <div class="opp-company"><i class="fas fa-building"></i> ${esc(opp.company)}</div>
+            <div class="opp-details">
+              <span><i class="fas fa-map-marker-alt"></i> ${esc(opp.location)}</span>
+              <span><i class="fas fa-coins"></i> ${esc(opp.salaryRange || 'Competitive / Sponsored')}</span>
+              <span><i class="fas fa-clock"></i> ${esc(opp.commitment || 'Flexible')} &bull; Deadline: ${window.GenEcoUI.formatDate(opp.deadline)}</span>
+            </div>
+            <p class="opp-desc">${esc(opp.description)}</p>
+          </div>
+          <div class="opp-footer">
+            <span style="font-size:0.82rem; color:var(--ink-muted);">
+              <i class="fas fa-user-check"></i> ${opp.applicantCount || 0} applicants
+            </span>
+            <button type="button" class="btn btn-primary btn-sm apply-btn" data-id="${esc(opp.id)}">
+              Apply Now <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      container.insertAdjacentHTML('beforeend', html);
+
+      container.querySelectorAll('.apply-btn').forEach((btn) => {
+        if (btn.dataset.bound) return;
+        btn.dataset.bound = '1';
+        btn.addEventListener('click', () => openApplyModal(btn.getAttribute('data-id')));
+      });
+    }
+
+    async function fetchOpportunities(append = false) {
+      const container = document.getElementById('opportunityList');
+      const loadMoreBtn = document.getElementById('loadMoreBtn');
+      if (!append) {
+        currentPage = 0;
+        loadedItems = [];
+        container.innerHTML = '<div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>';
+      }
+
+      const hasFilters = Boolean(
+        document.getElementById('searchInput').value.trim() ||
+        document.getElementById('opportunityType').value ||
+        document.getElementById('industry').value ||
+        document.getElementById('location').value
+      );
+      document.getElementById('resetFiltersBtn').style.display = hasFilters ? 'inline-flex' : 'none';
+
+      try {
+        const res = await window.GenEcoAPI.get(`/opportunities?${buildQuery(currentPage)}`);
+        const items = res.items || [];
+        loadedItems = append ? loadedItems.concat(items) : items;
+        renderCards(items, append);
+
+        document.getElementById('resultsCount').textContent =
+          `Showing ${loadedItems.length} of ${res.totalItems || loadedItems.length} opportunities`;
+
+        loadMoreBtn.style.display = res.hasMore ? 'inline-flex' : 'none';
+      } catch (err) {
+        container.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Could not load opportunities: ${window.GenEcoUI.escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    function openApplyModal(oppId) {
+      const opp = loadedItems.find((o) => o.id === oppId);
+      if (!opp) return;
+      const user = window.GenEcoAPI.getCurrentUser() || {};
+      const esc = window.GenEcoUI.escapeHtml;
+
+      window.GenEcoUI.openModal({
+        title: `Apply: ${opp.title}`,
+        bodyHtml: `
+          <p style="margin-bottom:16px; color:var(--ink-muted);">
+            <strong>${esc(opp.company)}</strong> &bull; ${esc(opp.location)}<br>
+            <small>Eligibility: ${esc(opp.eligibilityCriteria || 'Open to qualified applicants')}</small>
+          </p>
+          <form id="applyModalForm">
+            <div class="form-group">
+              <label for="appName">Full Name</label>
+              <input type="text" id="appName" class="form-control" value="${esc(user.name || '')}" required>
+            </div>
+            <div class="form-group">
+              <label for="appEmail">Email Address</label>
+              <input type="email" id="appEmail" class="form-control" value="${esc(user.email || '')}" required>
+            </div>
+            <div class="form-group">
+              <label for="appPortfolio">LinkedIn / Portfolio URL (optional)</label>
+              <input type="url" id="appPortfolio" class="form-control" placeholder="https://linkedin.com/in/...">
+            </div>
+            <div class="form-group">
+              <label for="appNote">Why are you a great fit?</label>
+              <textarea id="appNote" class="form-control" placeholder="Share a brief note about your experience or goals..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-accent btn-lg" style="width:100%;">Submit Application</button>
+          </form>
+        `,
+        onMount: (dialog) => {
+          const form = dialog.querySelector('#applyModalForm');
+          form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = form.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+            try {
+              const res = await window.GenEcoAPI.post(`/opportunities/${encodeURIComponent(oppId)}/apply`, {
+                applicantName: dialog.querySelector('#appName').value.trim(),
+                applicantEmail: dialog.querySelector('#appEmail').value.trim(),
+                portfolioUrl: dialog.querySelector('#appPortfolio').value.trim(),
+                note: dialog.querySelector('#appNote').value.trim()
+              });
+              window.GenEcoUI.closeModal();
+              window.GenEcoUI.showToast(res.message || 'Application submitted!');
+              fetchOpportunities(false);
+            } catch (err) {
+              window.GenEcoUI.showToast(err.message || 'Failed to submit application.', 'error');
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Submit Application';
+            }
+          });
+        }
+      });
+    }
+
+    function openPostOpportunityModal() {
+      window.GenEcoUI.openModal({
+        title: 'Post a New Opportunity',
+        bodyHtml: `
+          <form id="newOppForm">
+            <div class="form-group">
+              <label>Title</label>
+              <input type="text" id="newOppTitle" class="form-control" placeholder="e.g. Women in CleanTech Fellowship" required>
+            </div>
+            <div class="form-group">
+              <label>Organization / Company</label>
+              <input type="text" id="newOppCompany" class="form-control" placeholder="e.g. GreenFuture Fund" required>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div class="form-group">
+                <label>Type</label>
+                <select id="newOppType" class="form-control">
+                  <option value="Job">Job</option>
+                  <option value="Grant">Grant</option>
+                  <option value="Mentorship">Mentorship</option>
+                  <option value="Education">Education</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Industry</label>
+                <select id="newOppIndustry" class="form-control">
+                  <option value="Technology">Technology</option>
+                  <option value="Finance">Finance</option>
+                  <option value="Healthcare">Healthcare</option>
+                  <option value="Education">Education</option>
+                  <option value="Government">Government</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div class="form-group">
+                <label>Location</label>
+                <input type="text" id="newOppLocation" class="form-control" value="Remote" required>
+              </div>
+              <div class="form-group">
+                <label>Compensation / Award</label>
+                <input type="text" id="newOppSalary" class="form-control" placeholder="e.g. $25,000 grant">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Description</label>
+              <textarea id="newOppDesc" class="form-control" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Publish Opportunity</button>
+          </form>
+        `,
+        onMount: (dialog) => {
+          dialog.querySelector('#newOppForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            try {
+              await window.GenEcoAPI.post('/opportunities', {
+                title: dialog.querySelector('#newOppTitle').value.trim(),
+                company: dialog.querySelector('#newOppCompany').value.trim(),
+                type: dialog.querySelector('#newOppType').value,
+                industry: dialog.querySelector('#newOppIndustry').value,
+                location: dialog.querySelector('#newOppLocation').value.trim(),
+                salaryRange: dialog.querySelector('#newOppSalary').value.trim() || 'Competitive',
+                commitment: 'Open Program',
+                description: dialog.querySelector('#newOppDesc').value.trim()
+              });
+              window.GenEcoUI.closeModal();
+              window.GenEcoUI.showToast('Opportunity published to the marketplace!');
+              fetchOpportunities(false);
+            } catch (err) {
+              window.GenEcoUI.showToast(err.message || 'Could not publish opportunity.', 'error');
+            }
+          });
+        }
+      });
+    }
+
+    function resetAllFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('opportunityType').value = '';
+      document.getElementById('industry').value = '';
+      document.getElementById('location').value = '';
+      document.getElementById('sortBy').value = 'newest';
+      fetchOpportunities(false);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('filterForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        fetchOpportunities(false);
+      });
+
+      ['opportunityType', 'industry', 'location', 'sortBy'].forEach((id) => {
+        document.getElementById(id).addEventListener('change', () => fetchOpportunities(false));
+      });
+
+      document.getElementById('resetFiltersBtn').addEventListener('click', resetAllFilters);
+      document.getElementById('postOppBtn').addEventListener('click', openPostOpportunityModal);
+      document.getElementById('loadMoreBtn').addEventListener('click', () => {
+        currentPage += 1;
+        fetchOpportunities(true);
+      });
+
+      fetchOpportunities(false);
+    });
+  </script>
 </body>
 </html>
